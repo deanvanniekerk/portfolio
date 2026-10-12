@@ -1,5 +1,6 @@
 import avatar from '../assets/avatar.webp'
-import { emailUrl, projects, resumeUrl } from '../data/projects'
+import { emailUrl, githubUrl, linkedinUrl, projects, resumeUrl } from '../data/projects'
+import { LinkIcon } from './LinkIcon'
 
 export function Home() {
   return (
@@ -8,10 +9,11 @@ export function Home() {
         <div className="hero-copy">
           <p className="eyebrow">Senior full-stack engineer</p>
           <h1 id="intro-title">Full-stack engineering.<br /><span>End-to-end ownership</span></h1>
-          <p className="hero-description">From real-time trading to factory operations, I turn complex requirements into software people can use.</p>
+          <p className="hero-description">From real-time trading to factory operations, I turn complex requirements into software people use every day.</p>
           <div className="actions">
             <a className="button primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
             <a className="text-link" href={resumeUrl} download>Download resume <span className="link-note">PDF</span></a>
+            <a className="text-link" href={githubUrl} target="_blank" rel="noreferrer"><LinkIcon kind="source" /> GitHub</a>
           </div>
         </div>
         <div className="portrait">
@@ -22,7 +24,7 @@ export function Home() {
       <section className="selected-work container" id="projects" aria-labelledby="work-title">
         <div className="section-heading">
           <h2 id="work-title">Selected work</h2>
-          <p>Three different domains. The same ownership across interface, API and delivery.</p>
+          <p>Three domains, the same job: own the interface, the API and the delivery.</p>
         </div>
         <div className="work-grid">
           {projects.map((project, index) => (
@@ -42,6 +44,12 @@ export function Home() {
                 <ul className="stack-list" aria-label={`${project.name} technologies`}>
                   {project.stack.slice(0, 4).map((tech) => <li key={tech}>{tech}</li>)}
                 </ul>
+                <div className="work-links">
+                  <a className="pill" href={`#work/${project.slug}`}>Case study</a>
+                  {project.links.filter((link) => link.kind === 'source' || link.kind === 'live').map((link) => (
+                    <a key={link.url} className={`pill ${link.kind === 'source' ? 'pill-source' : ''}`} href={link.url} target="_blank" rel="noreferrer"><LinkIcon kind={link.kind} /> {link.label}</a>
+                  ))}
+                </div>
               </div>
             </article>
           ))}
@@ -54,22 +62,22 @@ export function Home() {
           <article className="experience-row">
             <div className="experience-period">May 2026 - present</div>
             <div><h3>Jedidiah Equipment</h3><p className="role">Full-stack engineer / Contract</p></div>
-            <p>Working directly with the business to deliver a connected operations platform across web, mobile and backend services. <a href="#work/jedidiahops">View the work ↗</a></p>
+            <p>Working directly with the business to build the operations platform it now runs on daily: web, mobile, API and data. <a href="#work/jedidiahops">View the work ↗</a></p>
           </article>
           <article className="experience-row">
             <div className="experience-period">Oct 2024 - Jun 2026</div>
             <div><h3>Edge</h3><p className="role">Senior Software Engineer</p></div>
-            <p>Real-time trading, market discovery and charting in a small, distributed product team. <a href="#work/edge">View the work ↗</a></p>
+            <p>Real-time trading, market discovery and charting for a crypto trading platform, in a small distributed product team. <a href="#work/edge">View the work ↗</a></p>
           </article>
           <article className="experience-row">
             <div className="experience-period">Jun 2020 - Oct 2024</div>
             <div><h3>Monax Labs</h3><p className="role">Team Lead / Senior Software Engineer</p></div>
-            <div><p>Led engineering delivery for Aspen, a creator-commerce and membership platform. Built white-label storefronts, minting and decentralised trading flows, while mentoring engineers and reviewing code.</p><a className="inline-link" href="https://aspenft.io" target="_blank" rel="noreferrer">About Aspen ↗</a></div>
+            <div><p>Led a team of six building Aspen, a creator-commerce and membership platform: white-label storefronts, minting and decentralised trading, with code review and mentoring throughout.</p><a className="inline-link" href="https://aspenft.io" target="_blank" rel="noreferrer">About Aspen ↗</a></div>
           </article>
           <article className="experience-row">
             <div className="experience-period">Oct 2018 - Jun 2020</div>
             <div><h3>Kurtosys Systems</h3><p className="role">Senior Software Engineer</p></div>
-            <div><p>Delivered database, backend and frontend features for financial-services clients including BMO, Federated Hermes and Bank of America Merrill Lynch.</p><a className="inline-link" href="https://kurtosys.com" target="_blank" rel="noreferrer">About Kurtosys ↗</a></div>
+            <div><p>Full-stack features for financial-services clients including BMO, Federated Hermes and Bank of America Merrill Lynch.</p><a className="inline-link" href="https://kurtosys.com" target="_blank" rel="noreferrer">About Kurtosys ↗</a></div>
           </article>
         </div>
       </section>
@@ -77,23 +85,23 @@ export function Home() {
       <section className="about container" id="about" aria-labelledby="about-title">
         <div className="about-intro">
           <h2 id="about-title">Hands-on, across<br />the whole product.</h2>
-          <p>I’m Dean, a software engineer based in Port Elizabeth, South Africa. I work best close to the problem, with responsibility for both the technical decisions and the software that ships.</p>
-          <p>My experience spans international remote teams, engineering leadership and independently operated products.</p>
-          <a className="text-link" href="https://github.com/deanvanniekerk" target="_blank" rel="noreferrer">Explore my GitHub ↗</a>
+          <p>I’m Dean, a software engineer based in Port Elizabeth, South Africa. I work best close to the problem, responsible for both the technical decisions and the software that ships.</p>
+          <p>Ten-plus years of product engineering, remote in international teams since 2018, with a mobile product I run myself on the side.</p>
+          <a className="text-link" href={githubUrl} target="_blank" rel="noreferrer"><LinkIcon kind="source" /> Explore my GitHub ↗</a>
         </div>
         <div className="capabilities" id="skills">
-          <div><h3>Interfaces that handle complexity</h3><p>React, TypeScript and React Native. Data-heavy screens, real-time state and mobile workflows.</p></div>
-          <div><h3>APIs and data that hold together</h3><p>Node.js, PostgreSQL and tRPC. Shared schemas, permissions, event-driven systems and business rules.</p></div>
-          <div><h3>Delivery beyond the feature</h3><p>Automated tests, code review, monitoring and release maintenance. The work continues after the first deployment.</p></div>
-          <div id="ai-workflow"><h3>AI, with engineering accountability</h3><p>I use AI for exploration, implementation and review. I check the code, test the behavior and own the result.</p></div>
+          <div><h3>Interfaces that handle complexity</h3><p>React, Next.js, TypeScript and React Native. Data-heavy screens, real-time state and mobile workflows.</p></div>
+          <div><h3>APIs and data that hold together</h3><p>Node.js, PostgreSQL, tRPC and GraphQL. Shared schemas, permissions, event-driven systems and business rules.</p></div>
+          <div><h3>Delivery beyond the feature</h3><p>Docker, AWS, Azure and Railway. Monitoring, releases and maintenance: the work continues after the first deployment.</p></div>
+          <div id="ai-workflow"><h3>AI, with engineering accountability</h3><p>I work with Codex and Claude for exploration, implementation and review. I check the code, test the behaviour and own the result.</p></div>
         </div>
       </section>
 
       <section className="contact container" id="connect" aria-labelledby="contact-title">
-        <p className="availability"><span aria-hidden="true" />Open to senior full-stack roles</p>
-        <h2 id="contact-title">Have a product<br />that needs an owner?</h2>
+        <p className="availability"><span aria-hidden="true" />Remote, UTC+2, available now</p>
+        <h2 id="contact-title">Hiring a senior<br />full-stack engineer?</h2>
         <a className="contact-email" href={emailUrl}>dean@vanniekerk.online <span aria-hidden="true">↗</span></a>
-        <div className="contact-details"><p>Based in South Africa (UTC+2). Experienced in remote, international teams.</p><a href="https://www.linkedin.com/in/dean-van-niekerk" target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></div>
+        <div className="contact-details"><p>Based in South Africa (UTC+2). Remote in international teams since 2018.</p><a href={linkedinUrl} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></div>
       </section>
     </>
   )
