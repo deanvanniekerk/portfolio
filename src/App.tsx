@@ -1,7 +1,7 @@
 import { useEffect, useRef, useSyncExternalStore } from 'react'
 import { Home } from './components/Home'
 import { ProjectPage } from './components/ProjectPage'
-import { projects, resumeUrl } from './data/projects'
+import { githubUrl, linkedinUrl, projects } from './data/projects'
 
 function subscribe(callback: () => void) {
   window.addEventListener('hashchange', callback)
@@ -43,7 +43,6 @@ export default function App() {
             <a href="#projects" aria-current={project || hash === '#projects' ? 'location' : undefined}>Work</a>
             <a href="#experience" aria-current={hash === '#experience' ? 'location' : undefined}>Experience</a>
             <a href="#connect" aria-current={hash === '#connect' ? 'location' : undefined}>Contact</a>
-            <a href={resumeUrl} target="_blank" rel="noreferrer" className="nav-resume">Resume <span aria-hidden="true">↗</span></a>
           </div>
         </nav>
       </header>
@@ -52,7 +51,7 @@ export default function App() {
           <section className="container not-found"><h1>That project isn’t here.</h1><p>Explore the selected work for the current case studies.</p><a href="#projects" className="button primary">Back to selected work</a></section>
         ) : <Home />}
       </main>
-      <footer className="container footer"><span>© {new Date().getFullYear()} Dean van Niekerk</span><a href="https://github.com/deanvanniekerk" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/dean-van-niekerk" target="_blank" rel="noreferrer">LinkedIn ↗</a></footer>
+      <footer className="container footer"><span>© {new Date().getFullYear()} Dean van Niekerk</span><a href={githubUrl} target="_blank" rel="noreferrer">GitHub ↗</a><a href={linkedinUrl} target="_blank" rel="noreferrer">LinkedIn ↗</a></footer>
     </>
   )
 }
