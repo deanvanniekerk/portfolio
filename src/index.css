@@ -40,7 +40,6 @@ section[id], div[id], main { scroll-margin-top: 100px; }
 .nav-links { display: flex; align-items: center; gap: 30px; }
 .nav-links a { font-size: 14px; color: var(--muted); min-height: 44px; display: inline-flex; align-items: center; gap: 12px; }
 .nav-links a:hover, .nav-links a[aria-current], .inline-link:hover, .text-link:hover, .footer a:hover { color: var(--accent); }
-.nav-links .nav-resume { color: var(--text); border-left: 1px solid var(--line); padding-left: 28px; }
 .skip-link { position: fixed; top: 12px; left: 12px; z-index: 20; padding: 15px; background: var(--accent); color: var(--bg); transform: translateY(-160%); }
 .skip-link:focus { transform: translateY(0); }
 .hero { padding-block: 76px 80px; display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 48px; align-items: center; }
@@ -54,7 +53,6 @@ section[id], div[id], main { scroll-margin-top: 100px; }
 .primary { background: var(--accent); color: #142219; }
 .primary:hover { background: #c0f3cd; }
 .text-link { display: inline-flex; align-items: center; min-height: 44px; gap: 9px; font-size: 14px; }
-.link-note { color: var(--muted); font-size: 11px; }
 .text-link svg { flex-shrink: 0; }
 .secondary { border: 1px solid var(--line); color: var(--text); background: var(--surface); }
 .secondary:hover { border-color: var(--accent); color: var(--accent); }
@@ -103,8 +101,6 @@ section[id], div[id], main { scroll-margin-top: 100px; }
 .capabilities h3 { font-size: 17px; margin-bottom: 7px; }
 .capabilities p { font-size: 14px; }
 .contact { padding-block: 62px; border-top: 1px solid var(--line); }
-.availability { display: flex; align-items: center; gap: 9px; color: var(--accent); font-size: 13px; margin-bottom: 24px; }
-.availability span { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
 .contact h2 { font-size: clamp(2.5rem, 5vw, 4rem); }
 .contact-email { display: inline-flex; align-items: center; gap: 28px; font-size: clamp(1.15rem, 2.8vw, 2rem); padding-block: 18px; margin-top: 14px; color: var(--accent); letter-spacing: -.025em; }
 .contact-email:hover { text-decoration: underline; text-underline-offset: 6px; }
@@ -181,7 +177,6 @@ section[id], div[id], main { scroll-margin-top: 100px; }
   .wordmark { font-size: 18px; }
   .nav-links { gap: clamp(12px, 4vw, 24px); width: 100%; }
   .nav-links a { font-size: 13px; }
-  .nav-links .nav-resume { margin-left: auto; border: 0; padding-left: 0; }
   section[id], div[id], main { scroll-margin-top: 125px; }
   .hero { padding-block: 42px 44px; position: relative; display: block; }
   .hero .eyebrow { font-size: 10px; letter-spacing: .065em; min-height: 60px; display: flex; align-items: center; margin: 0 96px 24px 0; }

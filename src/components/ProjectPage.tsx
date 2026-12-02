@@ -13,21 +13,27 @@ export function ProjectPage({ project }: { project: Project }) {
         <h1>{project.name}</h1>
         <p className="case-summary">{project.summary}</p>
         <dl className="case-meta"><div><dt>My role</dt><dd>{project.role}</dd></div><div><dt>When</dt><dd>{project.period}</dd></div></dl>
-        <div className="case-actions">
-          {project.links.map((link) => (
-            <a key={link.url} className={`button ${link.kind === 'source' ? 'primary' : 'secondary'}`} href={link.url} target="_blank" rel="noreferrer">
-              <span className="button-label"><LinkIcon kind={link.kind} />{link.label}</span><span aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
+        {project.links.length > 0 && (
+          <div className="case-actions">
+            {project.links.map((link) => (
+              <a key={link.url} className={`button ${link.kind === 'source' ? 'primary' : 'secondary'}`} href={link.url} target="_blank" rel="noreferrer">
+                <span className="button-label"><LinkIcon kind={link.kind} />{link.label}</span><span aria-hidden="true">↗</span>
+              </a>
+            ))}
+          </div>
+        )}
       </header>
       <Gallery screenshots={project.screenshots} name={project.name} />
       <div className="case-content">
         <aside className="case-sidebar">
           <h2>The stack</h2>
           <ul className="stack-list">{project.stack.map((tech) => <li key={tech}>{tech}</li>)}</ul>
-          <h2>Links</h2>
-          <div className="case-links">{project.links.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noreferrer"><LinkIcon kind={link.kind} /> {link.label} ↗</a>)}</div>
+          {project.links.length > 0 && (
+            <>
+              <h2>Links</h2>
+              <div className="case-links">{project.links.map((link) => <a key={link.url} href={link.url} target="_blank" rel="noreferrer"><LinkIcon kind={link.kind} /> {link.label} ↗</a>)}</div>
+            </>
+          )}
         </aside>
         <div className="case-story">
           <section><h2>The problem</h2><p>{project.context}</p></section>

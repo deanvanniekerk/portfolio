@@ -1,5 +1,5 @@
 import avatar from '../assets/avatar.webp'
-import { emailUrl, githubUrl, linkedinUrl, projects, resumeUrl } from '../data/projects'
+import { emailUrl, githubUrl, linkedinUrl, projects } from '../data/projects'
 import { LinkIcon } from './LinkIcon'
 
 export function Home() {
@@ -9,10 +9,9 @@ export function Home() {
         <div className="hero-copy">
           <p className="eyebrow">Senior full-stack engineer</p>
           <h1 id="intro-title">Full-stack engineering.<br /><span>End-to-end ownership</span></h1>
-          <p className="hero-description">From real-time trading to factory operations, I turn complex requirements into software people use every day.</p>
+          <p className="hero-description">From payments and real-time trading to factory operations, I turn complex requirements into software people use every day.</p>
           <div className="actions">
             <a className="button primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a>
-            <a className="text-link" href={resumeUrl} download>Download resume <span className="link-note">PDF</span></a>
             <a className="text-link" href={githubUrl} target="_blank" rel="noreferrer"><LinkIcon kind="source" /> GitHub</a>
           </div>
         </div>
@@ -60,9 +59,14 @@ export function Home() {
         <h2 id="experience-title">Experience</h2>
         <div className="experience-list">
           <article className="experience-row">
-            <div className="experience-period">May 2026 - present</div>
+            <div className="experience-period">Dec 2026 - present</div>
+            <div><h3>Peach Payments</h3><p className="role">Senior Software Engineer</p></div>
+            <div><p>Online payments for businesses across Africa.</p><a className="inline-link" href="https://www.peachpayments.com" target="_blank" rel="noreferrer">About Peach Payments ↗</a></div>
+          </article>
+          <article className="experience-row">
+            <div className="experience-period">May 2026 - Nov 2026</div>
             <div><h3>Jedidiah Equipment</h3><p className="role">Full-stack engineer / Contract</p></div>
-            <p>Working directly with the business to build the operations platform it now runs on daily: web, mobile, API and data. <a href="#work/jedidiahops">View the work ↗</a></p>
+            <p>Worked directly with the business to build the operations platform it runs on daily: web, mobile, API and data. <a href="#work/jedidiahops">View the work ↗</a></p>
           </article>
           <article className="experience-row">
             <div className="experience-period">Oct 2024 - Jun 2026</div>
@@ -86,7 +90,7 @@ export function Home() {
         <div className="about-intro">
           <h2 id="about-title">Hands-on, across<br />the whole product.</h2>
           <p>I’m Dean, a software engineer based in Port Elizabeth, South Africa. I work best close to the problem, responsible for both the technical decisions and the software that ships.</p>
-          <p>Ten-plus years of product engineering, remote in international teams since 2018, with a mobile product I run myself on the side.</p>
+          <p>Eight-plus years of product engineering, remote in international teams since 2018, with a mobile product I run myself on the side.</p>
           <a className="text-link" href={githubUrl} target="_blank" rel="noreferrer"><LinkIcon kind="source" /> Explore my GitHub ↗</a>
         </div>
         <div className="capabilities" id="skills">
@@ -98,10 +102,9 @@ export function Home() {
       </section>
 
       <section className="contact container" id="connect" aria-labelledby="contact-title">
-        <p className="availability"><span aria-hidden="true" />Remote, UTC+2, available now</p>
-        <h2 id="contact-title">Hiring a senior<br />full-stack engineer?</h2>
+        <h2 id="contact-title">Get in touch.</h2>
         <a className="contact-email" href={emailUrl}>dean@vanniekerk.online <span aria-hidden="true">↗</span></a>
-        <div className="contact-details"><p>Based in South Africa (UTC+2). Remote in international teams since 2018.</p><a href={linkedinUrl} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></div>
+        <div className="contact-details"><p>Based in Port Elizabeth, South Africa (UTC+2).</p><a href={linkedinUrl} target="_blank" rel="noreferrer">Connect on LinkedIn ↗</a></div>
       </section>
     </>
   )

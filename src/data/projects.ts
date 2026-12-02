@@ -60,13 +60,13 @@ export const projects: Project[] = [
     slug: 'jedidiahops',
     name: 'JedidiahOps',
     category: 'Business operations',
-    period: 'May 2026 - present',
+    period: 'May 2026 - Nov 2026',
     role: 'Full-stack engineer / Contract',
-    summary: 'Quotes, production planning, inventory and purchasing for a manufacturing business, connected in one platform I own across web, mobile, API and data.',
+    summary: 'Quotes, production planning, inventory and purchasing for a manufacturing business, connected in one platform I owned across web, mobile, API and data.',
     proof: 'One connected workflow, from quotation to shop floor.',
     stack: ['React', 'React Native', 'Node.js', 'tRPC', 'PostgreSQL'],
-    context: 'An agricultural equipment manufacturer needs quotes, production jobs, materials and shop-floor progress to stay connected. Working side by side with the owners and their team, sitting with sales, planning and shop-floor staff to map how work really moves, I have grown JedidiahOps from a web admin system into the platform they depend on daily.',
-    ownership: 'I own delivery across the React interface, Fastify/tRPC API, PostgreSQL data model and Expo mobile app, shaping each release around what the team needs next.',
+    context: 'An agricultural equipment manufacturer needs quotes, production jobs, materials and shop-floor progress to stay connected. Working side by side with the owners and their team, sitting with sales, planning and shop-floor staff to map how work really moves, I grew JedidiahOps from a web admin system into the platform they depend on daily.',
+    ownership: 'I owned delivery across the React interface, Fastify/tRPC API, PostgreSQL data model and Expo mobile app, shaping each release around what the team needed next.',
     decisions: [
       { title: 'Keep the business workflow connected', body: 'Quotes feed production jobs; jobs connect to planning, material commitments and procurement. A shared API and data model keep the web and mobile clients working from the same rules.' },
       { title: 'Make permissions apply to the assistant too', body: 'The assistant exposes tools according to the caller’s permissions. Server-side access rules remain the boundary for business operations, with tests covering which tools each role can use.' },
@@ -92,7 +92,7 @@ export const projects: Project[] = [
       { src: jedStock, label: 'Mobile stock movements', mobile: true },
       { src: jedDocument, label: 'Engineering drawings and bill of materials', mobile: true },
     ],
-    links: [{ label: 'Source on GitHub', url: 'https://github.com/Jedidiah-Equipment/jedidiah-platform', kind: 'source' }],
+    links: [],
   },
   {
     slug: 'edge',
@@ -116,7 +116,7 @@ export const projects: Project[] = [
       { src: edgeScanner, label: 'Scanner and discovery interface' },
       { src: edgePortfolio, label: 'Portfolio and trading workflows' },
     ],
-    links: [{ label: 'Edge on X', url: 'https://x.com/EdgeTrade', kind: 'social' }],
+    links: [],
   },
   {
     slug: 'k53-study-guide',
@@ -154,5 +154,4 @@ export const projects: Project[] = [
 
 export const githubUrl = 'https://github.com/deanvanniekerk'
 export const linkedinUrl = 'https://www.linkedin.com/in/dean-van-niekerk'
-export const resumeUrl = '/Dean-van-Niekerk-Resume.pdf'
-export const emailUrl = 'mailto:dean@vanniekerk.online?subject=Senior%20full-stack%20engineering%20opportunity'
+export const emailUrl = 'mailto:dean@vanniekerk.online'
